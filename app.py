@@ -23,7 +23,9 @@ def login():
     if request.method == "POST":
         email = request.form['email']
         password = request.form['password']
-        role = request.form['role']
+        role = request.form.get('role', '')
+        if role not in {'user', 'supplier', 'employee'}:
+            return render_template('login.html', msg='Invalid login role'), 400
 
         query = f"SELECT * FROM {role} WHERE email=%s AND password=%s"
         mycursor.execute(query, (email, password))
